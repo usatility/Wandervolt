@@ -32,7 +32,7 @@ export default function CarScreen() {
           {YEARS.map((y) => <Chip key={y} label={y} on={year === y} onPress={() => set({ year: y })} />)}
         </View>
         <View style={{ flex: 1 }} />
-        <PrimaryButton label="Start using Altillium" icon={I.chevR} disabled={!model || !year} onPress={finish} />
+        <PrimaryButton label="Start using Wandervolt" icon={I.chevR} disabled={!model || !year} onPress={finish} />
       </View>
     </Screen>
   );

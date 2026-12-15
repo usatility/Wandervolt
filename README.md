@@ -1,4 +1,4 @@
-# Altillium
+# Wandervolt
 
 EV charging lifestyle app — charge your car while you run your errands.
 Built with [Expo](https://expo.dev) (React Native) so it runs on iPhone and Android from one codebase.
@@ -34,3 +34,13 @@ Ported from the clickable prototype. Everything still uses sample data. Next up:
 - [ ] Charge-complete push notifications
 - [ ] Membership through Apple / Google in-app purchases
 - [ ] Partner features ("Start charging", live stall counts, perks) need business agreements first
+
+## Live chargers and map
+
+The Map tab shows a real map (`react-native-maps`) and chargers near your phone's location.
+
+1. Copy `.env.example` to `.env.local` and add a TomTom key (live availability) and/or an Open Charge Map key (locations only).
+2. Run `npx expo install react-native-maps expo-location`, then `npx expo start -c`.
+3. With no key the app falls back to sample data so nothing breaks.
+
+How it picks data: TomTom first (stall counts refresh about every 3 minutes), then Open Charge Map, then sample data. The code is in `src/lib/chargers.ts`. "Fits my car" uses a short plug list per model in the same file; extend it as the car list grows.

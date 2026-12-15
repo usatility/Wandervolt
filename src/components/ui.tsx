@@ -6,7 +6,7 @@ import {
   type PressableProps, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Path, Rect } from 'react-native-svg';
 import { I } from '@/lib/icons';
 import { colors, diag, fonts, glow, gradients } from '@/lib/theme';
 
@@ -42,7 +42,20 @@ export function Icon({
   );
 }
 
+/** Wandervolt cell-stack W mark (replaces the old lightning bolt). */
+export function Mark({ size = 24, color = colors.gold }: { size?: number; color?: string }) {
+  const dim = [[4, 6], [68, 42], [132, 6]];
+  const lit = [[12, 24], [20, 42], [28, 60], [36, 78], [44, 96], [52, 78], [60, 60], [76, 60], [84, 78], [92, 96], [100, 78], [108, 60], [116, 42], [124, 24]];
+  return (
+    <Svg width={size * (150 / 114)} height={size} viewBox="0 0 150 114">
+      {dim.map(([x, y]) => <Rect key={`d${x}-${y}`} x={x} y={y} width={14} height={12} rx={3} fill={color} fillOpacity={0.4} />)}
+      {lit.map(([x, y]) => <Rect key={`l${x}-${y}`} x={x} y={y} width={14} height={12} rx={3} fill={color} />)}
+    </Svg>
+  );
+}
+
 /* ---------- Surfaces ---------- */
+
 
 type Kind = 'gold' | 'card' | 'card2' | 'tint';
 

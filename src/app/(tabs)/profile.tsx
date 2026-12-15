@@ -88,7 +88,7 @@ export default function ProfileTab() {
         <Pressable onPress={() => router.push('/membership')} accessibilityRole="button">
           <TintCard style={{ padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <View style={{ flex: 1 }}>
-              <T size={13} weight="semibold" color={colors.gold}>{member ? 'Altillium member' : 'Altillium membership'}</T>
+              <T size={13} weight="semibold" color={colors.gold}>{member ? 'Wandervolt member' : 'Wandervolt membership'}</T>
               <T size={11} color={colors.muted} style={{ marginTop: 2 }}>
                 {member ? (plan === 'annual' ? 'Annual plan' : 'Monthly plan') : 'Smart suggestions, routines and more'}
               </T>

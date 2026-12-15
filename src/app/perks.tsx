@@ -13,7 +13,7 @@ export default function PerksScreen() {
       <DetailHeader title="Partner perks" />
       <Body style={{ paddingBottom: 16 }}>
         <T size={12} color={colors.muted} style={{ marginBottom: 16, lineHeight: 18 }}>
-          Deals near chargers you actually use, unlocked with Altillium.
+          Deals near chargers you actually use, unlocked with Wandervolt.
         </T>
         {PERKS.map((p) => {
           const done = !!redeemed[p.id];

@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import { KeyboardAvoidingView, Platform, View } from 'react-native';
-import { Display, Field, Icon, Label, PrimaryButton, Screen, Surface, T } from '@/components/ui';
+import { Display, Field, Label, Mark, PrimaryButton, Screen, T } from '@/components/ui';
 import { I } from '@/lib/icons';
 import { useStore } from '@/lib/store';
-import { colors, glow } from '@/lib/theme';
+import { colors } from '@/lib/theme';
 
 export default function PhoneScreen() {
   const { phone, set } = useStore();
@@ -12,9 +12,9 @@ export default function PhoneScreen() {
   return (
     <Screen>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, paddingHorizontal: 28, paddingTop: 56, paddingBottom: 16 }}>
-        <Surface kind="gold" style={{ width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 24, boxShadow: glow }}>
-          <Icon d={I.zap} size={24} color={colors.black} strokeWidth={2.5} />
-        </Surface>
+        <View style={{ marginBottom: 24, alignSelf: 'flex-start' }}>
+          <Mark size={56} />
+        </View>
         <Display size={36}>Your car charges.{'\n'}Your life doesn't wait.</Display>
         <T size={14} color={colors.muted} style={{ marginTop: 12, marginBottom: 36, lineHeight: 21 }}>
           Enter your number — we'll text a code, no password to remember.

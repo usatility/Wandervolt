@@ -1,4 +1,4 @@
-// Altillium design tokens, carried over from the prototype.
+// Wandervolt design tokens, carried over from the prototype.
 
 export const colors = {
   gold: '#FFF3E2',

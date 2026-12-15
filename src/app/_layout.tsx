@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Icon, T } from '@/components/ui';
+import { ChargersProvider } from '@/lib/chargers-context';
 import { I } from '@/lib/icons';
 import { StoreProvider, useStore } from '@/lib/store';
 import { colors } from '@/lib/theme';
@@ -39,9 +40,11 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StoreProvider>
-        <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }} />
-        <Toast />
+        <ChargersProvider>
+          <StatusBar style="light" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }} />
+          <Toast />
+        </ChargersProvider>
       </StoreProvider>
     </SafeAreaProvider>
   );

@@ -16,7 +16,7 @@ export default function MembershipScreen() {
   // TODO: wire to Apple / Google in-app purchases (required for subscriptions).
   const onCta = () => member
     ? flash('Membership settings would open here')
-    : (set({ member: true }), flash('Welcome to Altillium membership'));
+    : (set({ member: true }), flash('Welcome to Wandervolt membership'));
 
   return (
     <Screen>
@@ -26,7 +26,7 @@ export default function MembershipScreen() {
           <Surface kind="gold" style={{ width: 56, height: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center', boxShadow: glow, marginBottom: 14 }}>
             <Icon d={I.zap} size={26} color={colors.black} />
           </Surface>
-          <Display size={24}>Altillium</Display>
+          <Display size={24}>Wandervolt</Display>
           <T size={12} color={colors.muted} style={{ marginTop: 4 }}>Never think about charging again</T>
         </View>
 

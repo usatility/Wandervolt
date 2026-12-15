@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { Body, Card, Chip, DetailHeader, Field, Footer, Icon, Label, PrimaryButton, Screen, Surface, T } from '@/components/ui';
-import { DAY_NAMES, DAYS, ERRANDS, STATIONS } from '@/lib/data';
+import { useChargers } from '@/lib/chargers-context';
+import { DAY_NAMES, DAYS, ERRANDS } from '@/lib/data';
 import { I } from '@/lib/icons';
 import { goTab } from '@/lib/nav';
 import { useStore } from '@/lib/store';
@@ -13,7 +14,8 @@ export default function RoutineScreen() {
   const [errand, setErrand] = useState('grocery');
   const [stationIdx, setStationIdx] = useState(0);
   const [time, setTime] = useState('9:30 AM');
-  const station = STATIONS[stationIdx % STATIONS.length];
+  const { stations } = useChargers();
+  const station = stations[stationIdx % Math.max(stations.length, 1)] ?? { name: 'No chargers nearby' };
 
   const save = () => {
     const e = ERRANDS.find((x) => x.id === errand)!;
